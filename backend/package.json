@@ -1,0 +1,12 @@
+{
+  "name": "streaming-backend",
+  "version": "1.0.0",
+  "scripts": {
+    "start": "node index.js"
+  },
+  "dependencies": {
+    "express": "^5.2.1",
+    "node-media-server": "^2.6.3",
+    "socket.io": "^4.8.3"
+  }
+}

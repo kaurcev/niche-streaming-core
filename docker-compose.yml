@@ -1,0 +1,21 @@
+services:
+  backend:
+    build: ./backend
+    container_name: stream-backend
+    ports:
+      - "1935:1935"
+      - "8000:8000"
+      - "4000:4000"
+    volumes:
+      - media_data:/app/media
+    restart: always
+
+  frontend:
+    build: ./frontend
+    container_name: stream-frontend
+    ports:
+      - "7788:80"     
+    restart: always
+
+volumes:
+  media_data:

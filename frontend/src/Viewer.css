@@ -1,0 +1,283 @@
+/* ==========================================================================
+   Базовые переменные и сброс стилей (Twitch Dark Theme)
+   ========================================================================== */
+:root {
+  --twitch-bg-dark: #0e0e10;
+  --twitch-bg-light: #18181c;
+  --twitch-bg-input: #252529;
+  --twitch-purple: #9146ff;
+  --twitch-purple-hover: #772ce8;
+  --twitch-text: #efeff1;
+  --twitch-text-muted: #adadb8;
+  --twitch-border: #2f2f35;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--twitch-bg-dark);
+  color: var(--twitch-text);
+  font-family: Inter, Roobert, Helvetica Neue, Helvetica, Arial, sans-serif;
+  overflow: hidden; /* Блокирует глобальный скролл страницы */
+}
+
+/* ==========================================================================
+   Десктопная версия (Кинотеатр + боковая панель)
+   ========================================================================== */
+.stream-layout {
+  display: flex;
+  height: 100vh;
+  width: 100vw;
+  background-color: var(--twitch-bg-dark);
+  overflow: hidden;
+}
+
+/* Левая сторона: Плеер */
+.main-content {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #000;
+}
+
+.video-container {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+}
+
+.video-player {
+  width: 100%;
+  height: 100%;
+  background-color: #000;
+  object-fit: contain;
+}
+
+/* Правая сторона: Панель чата */
+.side-panel {
+  width: 340px;
+  min-width: 340px;
+  height: 100%;
+  background-color: var(--twitch-bg-light);
+  border-left: 1px solid var(--twitch-border);
+  display: flex;
+  flex-direction: column;
+}
+
+.panel-section.chat {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+/* Шапка чата */
+.section-title {
+  padding: 15px;
+  font-size: 12px;
+  font-weight: 600;
+  text-align: center;
+  color: var(--twitch-text);
+  border-bottom: 1px solid var(--twitch-border);
+  letter-spacing: 0.5px;
+}
+
+/* Область сообщений */
+.chat-messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 10px 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.chat-message {
+  font-size: 13px;
+  line-height: 1.5;
+  word-wrap: break-word;
+}
+
+.chat-user {
+  font-weight: 700;
+  color: var(--twitch-purple);
+  cursor: pointer;
+}
+
+.chat-user:hover {
+  text-decoration: underline;
+}
+
+.chat-text {
+  color: var(--twitch-text);
+}
+
+/* Форма отправки */
+.chat-input-area {
+  padding: 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background-color: var(--twitch-bg-light);
+}
+
+.chat-name-input,
+.chat-message-input {
+  background-color: var(--twitch-bg-input);
+  border: 2px solid transparent;
+  border-radius: 4px;
+  color: var(--twitch-text);
+  padding: 8px 12px;
+  font-size: 13px;
+  outline: none;
+  transition: border-color 0.1s ease;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.chat-name-input:focus,
+.chat-message-input:focus {
+  border-color: var(--twitch-purple);
+  background-color: #000;
+}
+
+.chat-user-row {
+  display: flex;
+}
+
+.chat-user-row .chat-name-input {
+  max-width: 120px;
+}
+
+.chat-message-row {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+.chat-send-btn {
+  background-color: var(--twitch-purple);
+  color: white;
+  border: none;
+  border-radius: 4px;
+  padding: 8px 12px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.1s ease;
+}
+
+.chat-send-btn:hover {
+  background-color: var(--twitch-purple-hover);
+}
+
+/* Скроллбар десктопного чата */
+.chat-messages::-webkit-scrollbar {
+  width: 4px;
+}
+
+.chat-messages::-webkit-scrollbar-thumb {
+  background: var(--twitch-border);
+  border-radius: 2px;
+}
+
+/* ==========================================================================
+   Мобильная адаптация (Стрим зафиксирован, чат сжимается под клавиатуру)
+   ========================================================================== */
+@media (max-width: 768px) {
+  .stream-layout {
+    flex-direction: column;
+    height: 100vh; /* Контролируется JS при открытии клавиатуры */
+    width: 100vw;
+    overflow: hidden;
+    position: relative;
+  }
+
+  /* Стрим намертво держит позицию сверху без уходов */
+  .main-content {
+    flex: none; 
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background-color: #000;
+  }
+
+  .video-container, 
+  .video-player {
+    width: 100%;
+    height: 100%;
+  }
+
+  /* Чат занимает ровно столько, сколько осталось видимого места */
+  .side-panel {
+    width: 100%;
+    min-width: 100%;
+    flex: 1;
+    height: auto;
+    border-left: none;
+    border-top: 1px solid var(--twitch-border);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  .panel-section.chat {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .section-title {
+    padding: 8px;
+    font-size: 11px;
+  }
+
+  /* Скролл только сообщений */
+  .chat-messages {
+    flex: 1;
+    overflow-y: auto;
+    padding: 10px;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* Поле ввода прижато над клавиатурой */
+  .chat-input-area {
+    padding: 10px;
+    background-color: var(--twitch-bg-light);
+    border-top: 1px solid var(--twitch-border);
+    padding-bottom: calc(10px + env(safe-area-inset-bottom));
+  }
+
+  /* 16px полностью убирает стандартный зум iOS */
+  .chat-name-input,
+  .chat-message-input {
+    font-size: 16px;
+    padding: 8px 12px;
+  }
+
+  .chat-user-row .chat-name-input {
+    max-width: 100px;
+  }
+
+  /* Строка ввода на мобилке */
+  .chat-message-row {
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+  }
+
+  .chat-message-input {
+    flex: 1;
+  }
+
+  .chat-send-btn {
+    height: 40px;
+    padding: 0 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+}
